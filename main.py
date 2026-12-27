@@ -34,6 +34,7 @@ def output_path():
 def main():
     # Gate guard: one sentence, 1-200 UTF-8 characters, no second line.
     assert 1 <= len(LINE) <= 200 and "\n" not in LINE
+    assert LINE.endswith(".") and LINE.count(".") == 1
     with open(output_path(), "w", encoding="utf-8") as fh:
         fh.write(LINE + "\n")
 
